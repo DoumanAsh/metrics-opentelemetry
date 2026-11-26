@@ -56,3 +56,9 @@ When attempting to set absolute value below current value, it will not take effe
 ### Datadog usage
 
 When using OTEL receiver on Datadog it is recommended to configure OTEL SDK to use [Delta](https://docs.rs/opentelemetry_sdk/0.33.1/opentelemetry_sdk/metrics/enum.Temporality.html#variant.Delta) temporality which is what datadog's dogstatsd metrics system uses.
+
+### Recommended setup
+
+For my personal needs I created [tracing-opentelemetry-setup](https://crates.io/crates/tracing-opentelemetry-setup) to simplify setting up tracing and metrics via OTEL SDK in one crate.
+
+`metrics-opentelemetry` is used in [with_metrics](https://docs.rs/tracing-opentelemetry-setup/latest/tracing_opentelemetry_setup/builder/struct.Builder.html#method.with_metrics) returning [metrics recorder](https://docs.rs/metrics/0.24.6/metrics/trait.Recorder.html) to install recorder that sends data points via OTEL SDK.
