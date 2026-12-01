@@ -1,7 +1,7 @@
 [package]
 name = "metrics-opentelemetry"
 # Major version is composed of <metrics><otel> versions
-version = "0.24033.1"
+version = "0.25033.0"
 edition = "2024"
 rust-version = "1.85"
 description = "Opentelemetry recorder for metrics crate"
@@ -30,7 +30,7 @@ default-features = false
 optional = true
 
 [dependencies.metrics]
-version = "0.24"
+version = "0.25"
 default-features = false
 
 [dependencies.parking_lot]
@@ -46,3 +46,7 @@ features = ["float"]
 version = "0.33"
 default-features = false
 features = ["metrics", "testing"]
+
+[lints.cargo]
+# Needed for opentelemetry_sdk as when enabling experimental_metrics_bound_instruments SDK became used despite this dependency used to enable feature
+unused_dependencies = { level = "allow" }

@@ -3,7 +3,7 @@
 [![Rust](https://github.com/DoumanAsh/metrics-opentelemetry/actions/workflows/rust.yml/badge.svg)](https://github.com/DoumanAsh/metrics-opentelemetry/actions/workflows/rust.yml)
 [![Crates.io](https://img.shields.io/crates/v/metrics-opentelemetry.svg)](https://crates.io/crates/metrics-opentelemetry)
 [![Documentation](https://docs.rs/metrics-opentelemetry/badge.svg)](https://docs.rs/crate/metrics-opentelemetry/)
-[![dependency status](https://deps.rs/crate/metrics-opentelemetry/0.24033.1/status.svg)](https://deps.rs/crate/metrics-opentelemetry/0.24033.1)
+[![dependency status](https://deps.rs/crate/metrics-opentelemetry/0.25033.0/status.svg)](https://deps.rs/crate/metrics-opentelemetry/0.25033.0)
 
 [OpenTelemetry](https://crates.io/crates/opentelemetry) integration for [metrics](https://crates.io/crates/metrics).
 
@@ -13,7 +13,7 @@ MSRV 1.85
 
 This crate version scheme is as following: `0.<metrics><otel>.X`
 
-- `metrics` - Will always match supported `metrics` version. Current is `0.24`
+- `metrics` - Will always match supported `metrics` version. Current is `0.25`
 - `otel` - Will always match supported `opentelemetry` version. Current version is `0.33`
 
 ## Usage
@@ -61,4 +61,4 @@ When using OTEL receiver on Datadog it is recommended to configure OTEL SDK to u
 
 For my personal needs I created [tracing-opentelemetry-setup](https://crates.io/crates/tracing-opentelemetry-setup) to simplify setting up tracing and metrics via OTEL SDK in one crate.
 
-`metrics-opentelemetry` is used in [with_metrics](https://docs.rs/tracing-opentelemetry-setup/latest/tracing_opentelemetry_setup/builder/struct.Builder.html#method.with_metrics) returning [metrics recorder](https://docs.rs/metrics/0.24.6/metrics/trait.Recorder.html) to install recorder that sends data points via OTEL SDK.
+`metrics-opentelemetry` is used in [with_metrics](https://docs.rs/tracing-opentelemetry-setup/latest/tracing_opentelemetry_setup/builder/struct.Builder.html#method.with_metrics) returning [metrics recorder](https://docs.rs/metrics/0.25.0/metrics/trait.Recorder.html) to install recorder that sends data points via OTEL SDK.
