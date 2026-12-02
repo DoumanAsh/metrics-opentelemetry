@@ -1,5 +1,4 @@
 use std::sync::Arc;
-use std::borrow::Cow;
 use std::collections::hash_map::HashMap;
 use portable_atomic::{AtomicU64, AtomicF64, Ordering};
 
@@ -11,9 +10,23 @@ type OtelCache<T> = parking_lot::RwLock<HashMap<KeyName, T>>;
 
 #[inline(always)]
 fn metrics_label_to_otel(label: &metrics::Label) -> KeyValue {
+    use opentelemetry::{Key, Value};
+
     let (key, value) = label.clone().into_parts();
-    let key: Cow<'static, str> = key.into();
-    let value: Cow<'static, str> = value.into();
+    let key: Key = match key.try_as_borrowed() {
+        Some(key) => Key::from_static_str(key),
+        None => {
+            let key: Arc<str> = key.into();
+            key.into()
+        }
+    };
+    let value: Value = match value.try_as_borrowed() {
+        Some(value) => Value::String(value.into()),
+        None => {
+            let value: Arc<str> = value.into();
+            Value::String(value.into())
+        }
+    };
     KeyValue::new(key, value)
 }
 
